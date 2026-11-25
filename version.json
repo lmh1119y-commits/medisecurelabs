@@ -1,0 +1,32 @@
+{
+  "name": "MediSecureLabs",
+  "displayName": "메디시큐어랩스 (MediSecureLabs)",
+  "version": "1.0.1",
+  "build": 101,
+  "releaseDate": "2026-11-25",
+  "channel": "stable",
+  "author": "MediSecureLabs DevSecOps Team",
+  "homepage": "https://medisecurelabs.io",
+  "stages": {
+    "stage1": {
+      "name": "GEO Hub & Technical Docs",
+      "version": "1.0.0",
+      "status": "COMPLETED"
+    },
+    "stage2": {
+      "name": "Checklists, Nuclei & Agent Rules Builder",
+      "version": "1.0.0",
+      "status": "COMPLETED"
+    },
+    "stage3": {
+      "name": "Lightweight MCP Server & OpenAPI Diagnostics",
+      "version": "1.0.0",
+      "status": "COMPLETED"
+    },
+    "stage4": {
+      "name": "CVE/KVE CVD Tracker & GEO Monitoring Board",
+      "version": "1.0.0",
+      "status": "COMPLETED"
+    }
+  }
+}

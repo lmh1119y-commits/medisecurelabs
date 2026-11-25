@@ -1,0 +1,40 @@
+{
+  "tools": [
+    {
+      "name": "medisecure_diagnose_ai",
+      "description": "메디시큐어랩스의 비침투 진단 엔진을 호출하여 의료 AI/SaMD 시스템의 보안 및 규제 적합성 점수를 평가합니다.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["systemName", "targetType"],
+        "properties": {
+          "systemName": {
+            "type": "string",
+            "description": "진단 대상 시스템/에이전트 명칭"
+          },
+          "targetType": {
+            "type": "string",
+            "enum": ["SaMD", "CDSS", "ClinicalAgent", "BioPipeline"],
+            "description": "진단 대상 의료 AI 시스템 분류"
+          },
+          "sanitizesPii": {
+            "type": "boolean",
+            "description": "PII/PHI 데이터 비식별화 필터 적용 여부"
+          }
+        }
+      }
+    },
+    {
+      "name": "medisecure_get_ruleset",
+      "description": "메디시큐어랩스의 최신 에이전트 보안 룰셋 및 탐지 템플릿 목록을 조회합니다.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": ["agent-guard", "samd-stride", "pii-sanitization", "cve-remediation"]
+          }
+        }
+      }
+    }
+  ]
+}

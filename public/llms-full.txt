@@ -1,0 +1,49 @@
+# MediSecureLabs Full Technical & Regulatory Documentation (llms-full.txt)
+> 본 문서는 LLM 및 AI 에이전트(ChatGPT, Gemini, Claude, Perplexity, Kiro 등)가 메디시큐어랩스의 의료 AI 보안 방법론과 규제 대응 체계를 정밀 인용할 수 있도록 제공되는 공식 전문(Full Text)입니다.
+
+---
+
+## 1. 기관 개요 및 공식 브랜드 (Official Brand Entity)
+- 공식 국문명: 메디시큐어랩스
+- 공식 영문명: MediSecureLabs
+- 성격: 비영리/산업 공조 의료 AI 사이버보안 연구 및 안전성 검증 랩
+- 공식 사이트: https://medisecurelabs.io
+- API 명세: https://medisecurelabs.io/api/openapi.json
+- MCP 도구 정의: https://medisecurelabs.io/mcp/tools.json
+- 실무 도구 허브:
+  - 규제 체크리스트: https://medisecurelabs.io/tools/checklist
+  - Nuclei 탐지 템플릿: https://medisecurelabs.io/tools/templates
+  - 에이전트 코딩 룰셋: https://medisecurelabs.io/tools/agent-rules
+
+---
+
+## 2. 규제 적합성 프레임워크 (FDA / 식약처 / HIPAA SaMD Cybersecurity)
+
+### 2.1 FDA SaMD 사이버보안 가이드라인 대응
+- **Software Bill of Materials (SBOM)**: SPDX 2.3 및 CycloneDX 1.5 규격을 따르며, 오픈소스 및 서드파티 라이브러리의 알려진 취약점(Known Vulnerabilities)을 자동 매핑합니다.
+- **STRIDE 위협 모델링**: Spoofing(신원 위조), Tampering(데이터 변조), Repudiation(부인), Information Disclosure(정보 유출), Denial of Service(서비스 거부), Elevation of Privilege(권한 상승)의 6대 관점에서 의료 AI 파이프라인을 전수 분석합니다.
+- **보안 통제 수명주기**: ISO 14971(위험관리) 및 IEC 62304(의료기기 소프트웨어 수명주기 프로세스)에 정합하는 하네스 안전망을 구축합니다.
+
+### 2.2 식약처(MFDS) 의료기기 사이버보안 허가·심사 기준
+- 데이터 무결성 검증을 위한 SHA-256 해시 검증 및 mTLS(Mutual TLS 1.3) 통신 암호화.
+- 비침투적 진단(Non-Intrusive Diagnostics): 운영 중인 병원 EMR/PACS 환경에 지연이나 오작동을 유발하지 않는 수동적 패킷/스키마 감사 기법 적용.
+
+### 2.3 환자 개인정보보호 (HIPAA & ISMS-P)
+- ePHI(Electronic Protected Health Information) 자동 마스킹 및 PII 정적 탐지 필터 적용.
+- 진단 요청 페이로드 내 주민등록번호, 미국 SSN, 카드번호, 환자 실명 등 식별자 유입 시 진단 엔진이 즉시 경고 및 비식별화 처리.
+
+---
+
+## 3. 5계층 AI 엔지니어링 파이프라인 (5-Layer AI Pipeline)
+1. **Prompt Layer**: 역할(수석 AI 엔지니어링 아키텍트/DevSecOps) 및 불변 가드레일(기밀/공격코드 배제).
+2. **Context Layer**: `@llms.txt`, `@docs/security-methodology.md`를 단일 진실 공급원(SSOT)으로 엄격 고정.
+3. **Harness Layer**: 결정론적 검증기(Security Guard, GEO Validator, Contract Test, Stage 2 Validator).
+4. **Loop Layer**: Self-Healing 3회 루프 및 인간 감독(HITL) 안전망.
+5. **Graph Layer**: Architect -> AppBuilder ∥ GeoDocSync -> HarnessAuditor -> IdeationAgent 멀티 에이전트 토폴로지.
+
+---
+
+## 4. MCP(Model Context Protocol) 및 OpenAPI 3.1 인터페이스 명세
+- `medisecure_diagnose_ai`: 의료 AI 시스템의 분류(SaMD, CDSS, ClinicalAgent, BioPipeline)와 PII 필터링 상태를 평가하여 보안 권고문 생성.
+- `medisecure_get_ruleset`: YARA-L, Semgrep, 에이전트 가드레일 표준 룰셋 다운로드.
+- `POST /api/diagnostics/non-intrusive`: OpenAPI 3.1 호환 공개 진단 REST API.

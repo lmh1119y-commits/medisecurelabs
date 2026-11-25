@@ -1,0 +1,33 @@
+id: medical-security-headers-audit
+
+info:
+  name: Medical Web & API Security Headers Audit
+  author: medisecurelabs
+  severity: low
+  description: 의료 웹/API 서비스의 필수 보안 헤더(HSTS, CSP, X-Frame-Options) 누락 여부를 비침투적으로 점검합니다.
+  reference:
+    - https://medisecurelabs.io/llms.txt
+    - https://owasp.org/www-project-secure-headers/
+  tags: compliance,medical,defensive,headers
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+
+    matchers-condition: or
+    matchers:
+      - type: dsl
+        dsl:
+          - '!contains(tolower(all_headers), "strict-transport-security")'
+        name: missing-hsts
+
+      - type: dsl
+        dsl:
+          - '!contains(tolower(all_headers), "content-security-policy")'
+        name: missing-csp
+
+      - type: dsl
+        dsl:
+          - '!contains(tolower(all_headers), "x-frame-options")'
+        name: missing-x-frame-options

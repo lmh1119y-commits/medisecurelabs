@@ -1,0 +1,30 @@
+{
+  "name": "medisecurelabs-ai-geo-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "harness": "node --experimental-strip-types harness/index.ts",
+    "harness:security": "node --experimental-strip-types harness/security-guard.ts",
+    "harness:geo": "node --experimental-strip-types harness/geo-validator.ts",
+    "harness:contract": "node --experimental-strip-types harness/contract-test.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^1.16.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MediSecureLabs Public Healthcare Security API",
+    "version": "1.0.0",
+    "description": "메디시큐어랩스 비침투적 의료 보안 헤더 감사 및 규제 매핑 공식 OpenAPI 3.1 명세",
+    "contact": {
+      "name": "메디시큐어랩스 (MediSecureLabs)",
+      "url": "https://medisecurelabs.io",
+      "email": "security@medisecurelabs.io"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.medisecurelabs.io",
+      "description": "Production Server"
+    },
+    {
+      "url": "http://localhost:3000",
+      "description": "Local Development Server"
+    }
+  ],
+  "paths": {
+    "/api/v1/inspect/headers": {
+      "post": {
+        "summary": "비침투적 의료 웹/API 보안 헤더 감사",
+        "operationId": "inspectSecurityHeaders",
+        "description": "SSRF 방화벽이 적용된 상태에서 타깃 URL의 HSTS, CSP, X-Frame-Options 등 보안 헤더 구성을 수동 검사합니다.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["targetUrl"],
+                "properties": {
+                  "targetUrl": {
+                    "type": "string",
+                    "format": "uri",
+                    "example": "https://medical-api.example-hospital.org"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "헤더 감사 완료",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeaderInspectResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "입력 파라미터 유효성 검증 실패"
+          },
+          "403": {
+            "description": "SSRF 방화벽 차단 (사설 IP 또는 클라우드 메타데이터)"
+          },
+          "429": {
+            "description": "레이트 리밋 초과 (Too Many Requests)"
+          }
+        }
+      }
+    },
+    "/api/v1/compliance/map": {
+      "post": {
+        "summary": "의료 및 바이오 보안 규제 요구사항 자동 매핑",
+        "operationId": "mapComplianceRequirements",
+        "description": "SaMD, 의료 웹/앱, 해외 의료관광 플랫폼별 OWASP, 개인정보보호법, 의료법, 식약처 및 FDA 규제를 자동 매핑합니다.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "domainType": {
+                    "type": "string",
+                    "enum": ["SaMD", "MedicalWebApp", "TourismPlatform"],
+                    "default": "SaMD"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "규제 매핑 성공"
+          },
+          "429": {
+            "description": "레이트 리밋 초과"
+          }
+        }
+      }
+    },
+    "/api/diagnostics/non-intrusive": {
+      "post": {
+        "summary": "비침투적 의료 AI 보안 및 규제 적합성 진단",
+        "operationId": "diagnoseMedicalAISystem",
+        "description": "타깃 시스템에 부하를 주지 않는 정적 스키마, 통신 프로토콜, 가드레일 적합성 검사",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["systemName", "targetType"],
+                "properties": {
+                  "systemName": { "type": "string" },
+                  "targetType": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "진단 완료"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HeaderInspectResponse": {
+        "type": "object",
+        "properties": {
+          "timestamp": { "type": "string" },
+          "targetHost": { "type": "string" },
+          "status": { "type": "string" },
+          "authority": { "type": "string" },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "header": { "type": "string" },
+                "status": { "type": "string" },
+                "message": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
