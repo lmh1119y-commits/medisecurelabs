@@ -29,5 +29,6 @@ Thumbs.db
 # Compiled executables and installer binaries (distribute via GitHub Releases with SHA-256)
 *.exe
 dist-installer/
+dist-site/
 
 .vercel

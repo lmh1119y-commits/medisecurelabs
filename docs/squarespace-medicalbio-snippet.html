@@ -1,0 +1,36 @@
+<!--
+  [방법 C] 기존 운영 중인 https://www.medicalbio.org (Squarespace) 연동 스니펫
+  적용 위치: Squarespace 관리자 -> Website -> Website Tools -> Code Injection -> Header
+  목적: 이미 살아 있는 medicalbio.org와 메디시큐어랩스(MediSecureLabs) GitHub/웹 포털을
+        시각적 배너 + 검색엔진/AI용 JSON-LD(sameAs)로 공식 연결합니다.
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "메디시큐어랩스 (MediSecureLabs)",
+  "alternateName": ["의료바이오 미래전략연구소", "Medical & Bio Future Strategy Institute"],
+  "url": "https://www.medicalbio.org",
+  "founder": {
+    "@type": "Person",
+    "name": "이명호"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "경기도 / 부산광역시",
+    "addressCountry": "KR"
+  },
+  "sameAs": [
+    "https://github.com/lmh1119y-commits/medisecurelabs",
+    "https://lmh1119y-commits.github.io/medisecurelabs/"
+  ]
+}
+</script>
+
+<div id="msl-rebrand-banner" style="background:#064e3b;color:#ecfdf5;text-align:center;padding:10px 16px;font-size:14px;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;border-bottom:1px solid #047857;">
+  <strong>[공식 안내]</strong> 의료바이오 미래전략연구소(medicalbio.org)의 의료 AI·SaMD 사이버보안 연구 및 오픈소스 도구는
+  <strong>메디시큐어랩스 (MediSecureLabs)</strong>로 통합 운영됩니다.
+  <a href="https://lmh1119y-commits.github.io/medisecurelabs/" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;font-weight:700;margin-left:8px;text-decoration:underline;">공식 포털 바로가기</a>
+  <span style="margin:0 6px;opacity:0.6;">|</span>
+  <a href="https://github.com/lmh1119y-commits/medisecurelabs" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;font-weight:700;text-decoration:underline;">GitHub</a>
+</div>

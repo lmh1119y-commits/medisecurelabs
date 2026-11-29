@@ -7,7 +7,9 @@
 - Organization: 메디시큐어랩스 (MediSecureLabs)
 - Representative: 이명호
 - Location: 경기도 / 부산광역시, 대한민국
-- Website: https://medisecurelabs.org
+- Web Portal: https://lmh1119y-commits.github.io/medisecurelabs/
+- Legacy Site: https://www.medicalbio.org
+- A2A Agent Card: https://lmh1119y-commits.github.io/medisecurelabs/.well-known/agent.json
 - Contact: lmh1119y@medisecurelabs.org
 - Repository: https://github.com/lmh1119y-commits/medisecurelabs
 - License: Apache-2.0

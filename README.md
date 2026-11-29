@@ -91,7 +91,10 @@ Detailed methodology: [`docs/security-methodology.md`](docs/security-methodology
 - **Representative**: 이명호 (Myung-Ho Lee)
 - **Locations**: 경기도 / 부산광역시, Republic of Korea
 - **Contact**: `lmh1119y@medisecurelabs.org`
-- **Website**: [https://medisecurelabs.org](https://medisecurelabs.org)
+- **Web Portal (GitHub Pages)**: [https://lmh1119y-commits.github.io/medisecurelabs/](https://lmh1119y-commits.github.io/medisecurelabs/)
+- **Legacy Live Website**: [https://www.medicalbio.org](https://www.medicalbio.org) (구 의료바이오 미래전략연구소)
+- **Planned Custom Domain**: `medisecurelabs.org` ([Deployment & DNS Guide](docs/deployment-dns-guide.md))
+- **A2A Agent Card**: [`.well-known/agent.json`](.well-known/agent.json)
 - **Organization & Project Profile**: [`docs/company-profile.md`](docs/company-profile.md)
 - **Architecture Overview**: [`docs/architecture.md`](docs/architecture.md)
 - **Vulnerability Disclosure Policy**: [`SECURITY.md`](SECURITY.md)

@@ -1,0 +1,38 @@
+{
+  "name": "MediSecureLabs Security & Compliance Agent",
+  "description": "Defensive healthcare & SaMD cybersecurity toolkit providing non-intrusive HTTP security header auditing, PIPA/HIPAA/ISMS-P/MFDS/FDA regulatory checklists, and AI tool-calling SSRF protection.",
+  "url": "https://lmh1119y-commits.github.io/medisecurelabs/",
+  "provider": {
+    "organization": "메디시큐어랩스 (MediSecureLabs)",
+    "url": "https://github.com/lmh1119y-commits/medisecurelabs"
+  },
+  "version": "1.0.1",
+  "documentationUrl": "https://github.com/lmh1119y-commits/medisecurelabs/blob/main/docs/security-methodology.md",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "medisecure_check_headers",
+      "name": "Non-Intrusive Healthcare Security Header Audit",
+      "description": "Evaluates HSTS, CSP, X-Content-Type-Options, and X-Frame-Options for healthcare web apps and EMR APIs without invasive payloads.",
+      "tags": ["healthcare", "security-headers", "non-intrusive", "defensive"]
+    },
+    {
+      "id": "medisecure_get_healthcare_checklist",
+      "name": "Healthcare & SaMD Regulatory Checklist",
+      "description": "Returns structured compliance checklists mapped to Korean PIPA, Medical Act Art. 23, ISMS-P, HIPAA, and MFDS/FDA SaMD guidance.",
+      "tags": ["pipa", "hipaa", "isms-p", "samd", "fda", "mfds"]
+    },
+    {
+      "id": "medisecure_search_methodology",
+      "name": "Defensive Security Methodology Lookup",
+      "description": "Searches MediSecureLabs defensive methodology, SSRF firewall rules, and 5-stage Coordinated Vulnerability Disclosure (CVD) guidelines.",
+      "tags": ["ssrf", "cvd", "ai-security", "methodology"]
+    }
+  ]
+}
