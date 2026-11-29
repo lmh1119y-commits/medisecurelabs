@@ -28,3 +28,5 @@ Thumbs.db
 
 # Large installer binaries (can be hosted on GitHub Releases)
 dist-installer/*.exe
+
+.vercel

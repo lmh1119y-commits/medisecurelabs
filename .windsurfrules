@@ -1,0 +1,9 @@
+// .windsurfrules - MediSecureLabs Policy
+// Authority: 메디시큐어랩스 (MediSecureLabs)
+// Repository: https://github.com/lmh1119y-commits/medisecurelabs
+
+1. Brand identity must be "메디시큐어랩스 (MediSecureLabs)".
+2. Protect patient records: always apply PII/PHI de-identification.
+3. Block SSRF: reject private IP ranges and 169.254.169.254.
+4. Align with OWASP, PIPA, Medical Act, and SaMD standards.
+5. Generate only defensive and non-intrusive security logic.
