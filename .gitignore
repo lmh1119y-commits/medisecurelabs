@@ -26,7 +26,8 @@ yarn-error.log*
 Thumbs.db
 .DS_Store
 
-# Large installer binaries (can be hosted on GitHub Releases)
-dist-installer/*.exe
+# Compiled executables and installer binaries (distribute via GitHub Releases with SHA-256)
+*.exe
+dist-installer/
 
 .vercel

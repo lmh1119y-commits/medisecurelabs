@@ -9,10 +9,16 @@ const BLOCKED_HOSTS = new Set([
   '127.0.0.1',
   '0.0.0.0',
   '::1',
+  '[::1]',
+  '0:0:0:0:0:0:0:1',
+  '[0:0:0:0:0:0:0:1]',
+  '::ffff:127.0.0.1',
+  '[::ffff:127.0.0.1]',
   '169.254.169.254', // AWS/GCP/Azure/Oracle Cloud Instance Metadata
+  '[169.254.169.254]',
 ]);
 
-const BLOCKED_EXTENSIONS = ['.local', '.internal', '.corp', '.lan', '.home', '.arpa'];
+const BLOCKED_EXTENSIONS = ['.local', '.internal', '.corp', '.lan', '.home', '.arpa', '.nip.io', '.sslip.io'];
 
 export function validateSafeUrl(urlString: string): UrlValidationResult {
   if (!urlString || typeof urlString !== 'string') {
@@ -34,11 +40,19 @@ export function validateSafeUrl(urlString: string): UrlValidationResult {
   const hostname = parsed.hostname.toLowerCase();
 
   // 2. 루프백 및 클라우드 메타데이터 단일 IP 차단
-  if (BLOCKED_HOSTS.has(hostname)) {
+  if (BLOCKED_HOSTS.has(hostname) || hostname.endsWith('.localhost')) {
     return {
       isSafe: false,
       reason: `보안 가드레일: 로컬호스트 및 클라우드 메타데이터(${hostname}) 접근은 엄격히 차단됩니다.`,
     };
+  }
+
+  // 3. Hex/Octal/Decimal 표기 및 IPv6 우회 차단
+  if (/^0x[0-9a-f]+/i.test(hostname) || /^\d+$/.test(hostname)) {
+    return { isSafe: false, reason: '10진수/16진수 IP 인코딩을 통한 SSRF 우회가 차단되었습니다.' };
+  }
+  if (hostname.includes(':') && (hostname.includes('127.0.0.1') || hostname === '::1' || hostname === '[::1]')) {
+    return { isSafe: false, reason: 'IPv6 변형 표기를 통한 로컬호스트 접근이 차단되었습니다.' };
   }
 
   // 3. 사설망 IP 대역 정규식 검사

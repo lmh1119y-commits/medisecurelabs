@@ -1,0 +1,43 @@
+name: MediSecureLabs Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-harness:
+    name: Deterministic Security & Contract Harness
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify no tracked executable binaries
+        run: |
+          if git ls-files '*.exe' | grep -q '.'; then
+            echo "Error: Tracked .exe binaries found in Git repository."
+            git ls-files '*.exe'
+            exit 1
+          fi
+          echo "OK: No tracked .exe binaries."
+
+      - name: Run full deterministic verification harness
+        run: node --experimental-strip-types harness/index.ts
+
+      - name: Smoke test MCP server JSON-RPC initialize & tools/list
+        run: |
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}\n' \
+            | node --experimental-strip-types packages/mcp-server/src/index.ts \
+            | grep -q '"medisecure_check_headers"'
+          echo "OK: MCP server JSON-RPC smoke test passed."

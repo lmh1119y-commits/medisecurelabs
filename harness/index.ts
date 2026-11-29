@@ -3,6 +3,7 @@ import { runGeoValidator } from './geo-validator.ts';
 import { runContractTest } from './contract-test.ts';
 import { runStage2Validator } from './stage2-validator.ts';
 import { runStage4AccessControl } from './stage4-access-control.ts';
+import { runSsrfBypassTests } from './ssrf-bypass-test.ts';
 
 interface HarnessSummary {
   timestamp: string;
@@ -41,7 +42,11 @@ export function runFullHarness(): HarnessSummary {
   const stage4FailedCount = stage4.checks.filter((c) => c.status === 'FAIL').length;
   console.log(`   결과: ${stage4.passed ? '✅ PASS' : `❌ FAIL (${stage4FailedCount}건 불합격)`}`);
 
-  const overallPassed = sec.passed && geo.passed && contract.passed && stage2.passed && stage4.passed;
+  console.log('\n6. SSRF Bypass 방어 테스트 (Hex/Octal/IPv6/Metadata) 실행 중...');
+  const ssrf = runSsrfBypassTests();
+  console.log(`   결과: ${ssrf.failed === 0 ? `✅ PASS (${ssrf.passed}/${ssrf.total} 변종 차단 성공)` : `❌ FAIL (${ssrf.failed}건 우회 허용)`}`);
+
+  const overallPassed = sec.passed && geo.passed && contract.passed && stage2.passed && stage4.passed && ssrf.failed === 0;
 
   console.log('\n========================================================');
   console.log(`🏁 최종 검증 판정: ${overallPassed ? '✨ ALL PASSED (통과)' : '⚠️ FAILED (수정 필요)'}`);

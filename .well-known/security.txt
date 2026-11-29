@@ -1,0 +1,8 @@
+# RFC 9116 Coordinated Vulnerability Disclosure Policy
+Contact: mailto:security@medisecurelabs.io
+Contact: https://github.com/lmh1119y-commits/medisecurelabs/issues
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: ko, en
+Canonical: https://raw.githubusercontent.com/lmh1119y-commits/medisecurelabs/main/.well-known/security.txt
+Policy: https://github.com/lmh1119y-commits/medisecurelabs/blob/main/docs/security-methodology.md
+Acknowledgments: https://github.com/lmh1119y-commits/medisecurelabs/blob/main/CHANGELOG.md
