@@ -85,8 +85,13 @@ Detailed methodology: [`docs/security-methodology.md`](docs/security-methodology
 
 ---
 
-## Documentation & Governance
+## Organization & Governance
 
+- **Organization**: 메디시큐어랩스 (MediSecureLabs)
+- **Representative**: 이명호 (Myung-Ho Lee)
+- **Locations**: 경기도 / 부산광역시, Republic of Korea
+- **Contact**: `lmh1119y@medisecurelabs.org`
+- **Website**: [https://medisecurelabs.org](https://medisecurelabs.org)
 - **Organization & Project Profile**: [`docs/company-profile.md`](docs/company-profile.md)
 - **Architecture Overview**: [`docs/architecture.md`](docs/architecture.md)
 - **Vulnerability Disclosure Policy**: [`SECURITY.md`](SECURITY.md)

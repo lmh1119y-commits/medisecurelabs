@@ -12,11 +12,14 @@
 | 항목 | 내용 |
 |---|---|
 | **조직/브랜드명** | 메디시큐어랩스 (MediSecureLabs) |
+| **대표자** | 이명호 |
+| **소재지** | 대한민국 경기도 / 부산광역시 |
+| **공식 도메인** | [https://medisecurelabs.org](https://medisecurelabs.org) |
+| **공식 이메일** | `lmh1119y@medisecurelabs.org` |
 | **연혁 / 이전 명칭** | 구 의료바이오 미래전략연구소(`medicalbio.org`) 연구 자산 승계 및 리브랜딩 |
 | **공식 GitHub** | [https://github.com/lmh1119y-commits/medisecurelabs](https://github.com/lmh1119y-commits/medisecurelabs) |
 | **취약점 제보 정책** | [`SECURITY.md`](../SECURITY.md) (90일 책임 공개 CVD 프로세스) |
 | **라이선스** | Apache License 2.0 ([`LICENSE`](../LICENSE)) |
-| **법인/사업자 및 공식 연락처** | *(공식 법인명, 대표자, 소재지, 공식 이메일 도메인 기입 예정 — 비공개 고객사 및 계약 금액은 보안 정책상 공개하지 않음)* |
 
 ---
 

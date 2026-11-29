@@ -4,6 +4,11 @@
 ## Overview
 메디시큐어랩스(MediSecureLabs)는 의료 웹/API, 의료기기 소프트웨어(SaMD), 임상 데이터 파이프라인 및 의료 AI 에이전트의 방어적 사이버보안과 규제 준수를 지원하는 오픈소스 기술 저장소 및 연구 프로젝트입니다.
 
+- Organization: 메디시큐어랩스 (MediSecureLabs)
+- Representative: 이명호
+- Location: 경기도 / 부산광역시, 대한민국
+- Website: https://medisecurelabs.org
+- Contact: lmh1119y@medisecurelabs.org
 - Repository: https://github.com/lmh1119y-commits/medisecurelabs
 - License: Apache-2.0
 - Security Policy: https://github.com/lmh1119y-commits/medisecurelabs/blob/main/SECURITY.md
