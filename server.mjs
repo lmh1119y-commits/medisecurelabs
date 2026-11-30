@@ -28,7 +28,22 @@ function checkRateLimit(ip, limit = 60) {
   return { allowed: true, remaining: limit - entry.count, resetInSeconds: Math.ceil((entry.resetAt - now) / 1000) };
 }
 
-// SSRF validator
+// SSRF validator (synchronized with src/lib/security/ssrf-filter.ts)
+const BLOCKED_HOSTS = new Set([
+  'localhost',
+  '127.0.0.1',
+  '0.0.0.0',
+  '::1',
+  '[::1]',
+  '0:0:0:0:0:0:0:1',
+  '[0:0:0:0:0:0:0:1]',
+  '::ffff:127.0.0.1',
+  '[::ffff:127.0.0.1]',
+  '169.254.169.254',
+  '[169.254.169.254]',
+]);
+const BLOCKED_EXTENSIONS = ['.local', '.internal', '.corp', '.lan', '.home', '.arpa', '.nip.io', '.sslip.io'];
+
 function validateSafeUrl(urlString) {
   if (!urlString || typeof urlString !== 'string') return { isSafe: false, reason: 'URL이 입력되지 않았습니다.' };
   try {
@@ -37,14 +52,25 @@ function validateSafeUrl(urlString) {
       return { isSafe: false, reason: 'HTTP/HTTPS 프로토콜만 허용됩니다.' };
     }
     const host = parsed.hostname.toLowerCase();
-    if (['localhost', '127.0.0.1', '0.0.0.0', '::1', '169.254.169.254'].includes(host)) {
-      return { isSafe: false, reason: '로컬호스트 및 클라우드 메타데이터 접근 차단 (SSRF 방화벽)' };
+    if (BLOCKED_HOSTS.has(host) || host.endsWith('.localhost')) {
+      return { isSafe: false, reason: `로컬호스트 및 클라우드 메타데이터(${host}) 접근 차단 (SSRF 방화벽)` };
+    }
+    if (/^0x[0-9a-f]+/i.test(host) || /^\d+$/.test(host)) {
+      return { isSafe: false, reason: '10진수/16진수 IP 인코딩을 통한 SSRF 우회 차단' };
+    }
+    if (host.includes(':') && (host.includes('127.0.0.1') || host === '::1' || host === '[::1]')) {
+      return { isSafe: false, reason: 'IPv6 변형 표기를 통한 로컬호스트 접근 차단' };
     }
     if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host) ||
         /^172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}$/.test(host) ||
         /^192\.168\.\d{1,3}\.\d{1,3}$/.test(host) ||
         /^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host)) {
       return { isSafe: false, reason: '사설 IP 대역 접근 차단 (SSRF 방화벽)' };
+    }
+    for (const ext of BLOCKED_EXTENSIONS) {
+      if (host.endsWith(ext)) {
+        return { isSafe: false, reason: `내부망 도메인(*${ext}) 접근 차단 (SSRF 방화벽)` };
+      }
     }
     return { isSafe: true, parsedUrl: parsed };
   } catch {
@@ -313,7 +339,13 @@ function renderAppHtml() {
             <span class="text-xs font-semibold text-blue-400 uppercase">도구 #1</span>
             <h4 class="font-bold text-white text-sm">보안 규제 체크리스트 빌더</h4>
             <p class="text-xs text-slate-400">의료 웹/앱, SaMD API, 해외 의료관광 플랫폼별 OWASP, 개인정보보호법, 의료법, 식약처/FDA 매핑.</p>
-            <button onclick="alert('체크리스트가 Markdown, JSON, GitHub Issue 서식으로 준비되었습니다.')" class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">체크리스트 확인</button>
+            <select id="checklistPlatform" class="w-full px-2.5 py-1.5 rounded-lg bg-[#030712] border border-slate-700 text-slate-200 text-xs">
+              <option value="web-app">의료 웹/앱 (EMR · PIPA)</option>
+              <option value="samd-api">SaMD API (식약처 · FDA)</option>
+              <option value="tourism-platform">해외 의료관광 플랫폼 (GDPR · HIPAA)</option>
+            </select>
+            <button onclick="loadComplianceChecklist()" id="btnLoadChecklist" class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">체크리스트 조회</button>
+            <pre id="checklistOutput" class="hidden p-2.5 rounded-lg bg-[#030712] border border-slate-800 text-[11px] font-mono text-slate-300 overflow-x-auto max-h-48 whitespace-pre-wrap"></pre>
           </div>
 
           <div class="bg-[#070D1F] border border-slate-800 rounded-xl p-5 space-y-3">
@@ -522,12 +554,36 @@ function renderAppHtml() {
       }
     }
 
+    async function loadComplianceChecklist() {
+      const platformType = document.getElementById('checklistPlatform').value;
+      const out = document.getElementById('checklistOutput');
+      const btn = document.getElementById('btnLoadChecklist');
+      btn.disabled = true;
+      btn.innerText = '조회 중...';
+      try {
+        const res = await fetch('/api/v1/compliance/map', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ platformType })
+        });
+        const data = await res.json();
+        out.classList.remove('hidden');
+        out.innerText = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.classList.remove('hidden');
+        out.innerText = '조회 실패: ' + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '체크리스트 조회';
+      }
+    }
+
     function copyMcpJson() {
       const json = JSON.stringify({
         mcpServers: {
           medisecurelabs: {
-            command: "npx",
-            args: ["-y", "@medisecurelabs/mcp-server"]
+            command: "node",
+            args: ["--experimental-strip-types", "packages/mcp-server/src/index.ts"]
           }
         }
       }, null, 2);
@@ -568,6 +624,24 @@ const server = http.createServer(async (req, res) => {
 
   if (pathname === '/robots.txt') {
     const filePath = path.join(__dirname, 'public', 'robots.txt');
+    if (fs.existsSync(filePath)) {
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end(fs.readFileSync(filePath));
+      return;
+    }
+  }
+
+  if (pathname === '/.well-known/agent.json') {
+    const filePath = path.join(__dirname, '.well-known', 'agent.json');
+    if (fs.existsSync(filePath)) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(fs.readFileSync(filePath));
+      return;
+    }
+  }
+
+  if (pathname === '/.well-known/security.txt') {
+    const filePath = path.join(__dirname, '.well-known', 'security.txt');
     if (fs.existsSync(filePath)) {
       res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end(fs.readFileSync(filePath));
@@ -628,7 +702,7 @@ const server = http.createServer(async (req, res) => {
         scanType: 'Passive Header Inspection (Non-intrusive)',
         status: 'AUDIT_COMPLETE',
         authority: '메디시큐어랩스 (MediSecureLabs)',
-        reference: 'https://medisecurelabs.io/llms.txt',
+        reference: 'https://raw.githubusercontent.com/lmh1119y-commits/medisecurelabs/main/llms.txt',
         findings: [
           { header: 'Strict-Transport-Security', status: 'RECOMMENDED', message: 'HSTS max-age=31536000 권고' },
           { header: 'Content-Security-Policy', status: 'RECOMMENDED', message: '의료 데이터 XSS 방어 CSP 적용 권고' },
@@ -647,12 +721,40 @@ const server = http.createServer(async (req, res) => {
 
   // POST /api/v1/compliance/map
   if (pathname === '/api/v1/compliance/map' && req.method === 'POST') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({
-      authority: '메디시큐어랩스 (MediSecureLabs)',
-      reference: 'https://medisecurelabs.io/llms.txt',
-      mandatoryRegulations: ['OWASP Top 10', '개인정보보호법(PIPA)', '의료법', 'FDA/식약처 SaMD 사이버보안']
-    }));
+    try {
+      const body = await readJsonBody(req);
+      const platformType = body.platformType || 'web-app';
+      const complianceMap = {
+        'web-app': {
+          mandatoryRegulations: ['개인정보보호법(PIPA)', '의료법 제23조(EMR)', 'ISMS-P', 'OWASP Top 10'],
+          keyControls: ['환자 PHI AES-256 암호화 및 TLS 1.3 강제', 'EMR 접속 통제 및 감사 로그 1년 보관', 'HSTS/CSP/X-Frame-Options 적용', 'AI 도구 호출 SSRF 차단']
+        },
+        'samd-api': {
+          mandatoryRegulations: ['식약처(MFDS) SaMD 사이버보안 가이드라인', 'FDA Premarket SaMD Cybersecurity', 'OWASP API Security Top 10'],
+          keyControls: ['STRIDE 위협 모델링 및 SBOM 관리', 'DICOM/FHIR Strict JWT RS256 & mTLS', 'BOLA/BFLA 권한 통제 및 Rate Limit', '5단계 책임 공개(CVD) 준수']
+        },
+        'tourism-platform': {
+          mandatoryRegulations: ['개인정보보호법(PIPA) 국외이전', 'GDPR', 'HIPAA', 'OWASP Top 10'],
+          keyControls: ['다국어 환자 여권·진료정보 국외이전 암호화', 'OAuth 2.0 PKCE / Nonce 재전송 방어', '다국어 AI 상담 간접 프롬프트 인젝션 필터']
+        }
+      };
+      const selected = complianceMap[platformType];
+      if (!selected) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: `지원하지 않는 platformType: ${platformType}` }));
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({
+        platformType,
+        authority: '메디시큐어랩스 (MediSecureLabs)',
+        reference: 'https://raw.githubusercontent.com/lmh1119y-commits/medisecurelabs/main/llms.txt',
+        ...selected
+      }));
+    } catch (err) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: '요청 파싱 실패: ' + err.message }));
+    }
     return;
   }
 
@@ -676,7 +778,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({
       authority: '메디시큐어랩스 (MediSecureLabs)',
-      reference: 'https://medisecurelabs.io/llms.txt',
+      reference: 'https://raw.githubusercontent.com/lmh1119y-commits/medisecurelabs/main/llms.txt',
       advisories: publicItems
     }));
     return;
