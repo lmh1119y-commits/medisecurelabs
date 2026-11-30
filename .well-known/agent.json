@@ -1,7 +1,7 @@
 {
   "name": "MediSecureLabs Security & Compliance Agent",
   "description": "Defensive healthcare & SaMD cybersecurity toolkit providing non-intrusive HTTP security header auditing, PIPA/HIPAA/ISMS-P/MFDS/FDA regulatory checklists, and AI tool-calling SSRF protection.",
-  "url": "https://lmh1119y-commits.github.io/medisecurelabs/",
+  "url": "https://medicalbio.org/",
   "provider": {
     "organization": "메디시큐어랩스 (MediSecureLabs)",
     "url": "https://github.com/lmh1119y-commits/medisecurelabs"
