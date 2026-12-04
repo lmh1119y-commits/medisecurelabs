@@ -22,8 +22,8 @@ ensureDir(path.join(outDir, '.well-known'));
 
 // Required for GitHub Pages so .well-known/ is served without Jekyll filtering
 fs.writeFileSync(path.join(outDir, '.nojekyll'), '', 'utf-8');
-// Custom domain CNAME for GitHub Pages (Unified: www.medicalbio.org)
-fs.writeFileSync(path.join(outDir, 'CNAME'), 'www.medicalbio.org\n', 'utf-8');
+// Custom domain CNAME for GitHub Pages (Portal moved to app.medicalbio.org; main interactive app on www.medicalbio.org)
+fs.writeFileSync(path.join(outDir, 'CNAME'), 'app.medicalbio.org\n', 'utf-8');
 
 // Copy machine-readable discovery files
 copyIfExists(path.join(rootDir, 'llms.txt'), path.join(outDir, 'llms.txt'));
@@ -33,7 +33,7 @@ copyIfExists(path.join(rootDir, '.well-known', 'security.txt'), path.join(outDir
 copyIfExists(path.join(rootDir, '.well-known', 'agent.json'), path.join(outDir, '.well-known', 'agent.json'));
 
 // Generate sitemap.xml
-const baseUrl = 'https://www.medicalbio.org';
+const baseUrl = 'https://app.medicalbio.org';
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${baseUrl}/</loc><priority>1.0</priority></url>

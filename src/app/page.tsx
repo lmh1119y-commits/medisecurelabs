@@ -783,11 +783,17 @@ export default function HomePage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 bg-[#0A122A] px-6 py-6 text-center text-xs text-slate-500">
-        <p>
-          메디시큐어랩스 (MediSecureLabs) AI Engineering Architecture Platform.
+      <footer className="border-t border-slate-800/80 bg-[#0A122A] px-6 py-6 text-center text-xs text-slate-400 space-y-1.5">
+        <p className="text-slate-300 font-medium">
+          상호: 메디시큐어랩스 (MediSecureLabs) | 대표자: 이명호 | 사업자등록번호: 784-42-01048 | 개업일: 2024-08-01
         </p>
-        <p className="mt-1">
+        <p>
+          사업장 소재지: 경기도 화성시 병점구 떡전골로 60, 105동 304호 | 이메일: lmh1119y@medicalbio.org |{' '}
+          <a href="https://app.medicalbio.org" className="text-blue-400 hover:underline">
+            공식 기업·AI 인덱스 포털 (app.medicalbio.org)
+          </a>
+        </p>
+        <p className="text-slate-500">
           Defensive Security, SaMD Compliance, Non-Intrusive Diagnostics.
         </p>
       </footer>
