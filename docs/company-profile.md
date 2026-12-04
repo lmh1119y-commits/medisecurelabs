@@ -17,7 +17,7 @@
 | **개업연월일** | 2024년 8월 1일 |
 | **사업장 소재지** | 경기도 화성시 병점구 떡전골로 60, 105동 304호 (병점동, 병점역 효성해링턴플레이스) |
 | **업태 / 종목** | 전문, 과학 및 기술서비스업(기타 전문 서비스업 · 경영 컨설팅업) / 정보통신업(컴퓨터 프로그래밍 서비스업) / 교육서비스업(교육관련 자문 및 평가업) |
-| **공식 도메인 (유지)** | [https://medicalbio.org](https://medicalbio.org) (구 의료바이오 미래전략연구소 자산 승계 및 통합 운영) |
+| **공식 홈페이지** | [https://www.medicalbio.org](https://www.medicalbio.org) (구 의료바이오 미래전략연구소 자산 승계 및 통합 운영) |
 | **오픈소스 웹 포털 (GitHub Pages)** | [https://lmh1119y-commits.github.io/medisecurelabs/](https://lmh1119y-commits.github.io/medisecurelabs/) |
 | **공식 이메일** | `lmh1119y@medicalbio.org` |
 | **A2A Agent Card** | [`.well-known/agent.json`](../.well-known/agent.json) |

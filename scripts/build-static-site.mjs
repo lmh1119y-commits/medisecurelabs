@@ -22,8 +22,8 @@ ensureDir(path.join(outDir, '.well-known'));
 
 // Required for GitHub Pages so .well-known/ is served without Jekyll filtering
 fs.writeFileSync(path.join(outDir, '.nojekyll'), '', 'utf-8');
-// Custom domain CNAME for GitHub Pages (Method 1: medicalbio.org)
-fs.writeFileSync(path.join(outDir, 'CNAME'), 'medicalbio.org\n', 'utf-8');
+// Custom domain CNAME for GitHub Pages (Unified: www.medicalbio.org)
+fs.writeFileSync(path.join(outDir, 'CNAME'), 'www.medicalbio.org\n', 'utf-8');
 
 // Copy machine-readable discovery files
 copyIfExists(path.join(rootDir, 'llms.txt'), path.join(outDir, 'llms.txt'));
@@ -33,7 +33,7 @@ copyIfExists(path.join(rootDir, '.well-known', 'security.txt'), path.join(outDir
 copyIfExists(path.join(rootDir, '.well-known', 'agent.json'), path.join(outDir, '.well-known', 'agent.json'));
 
 // Generate sitemap.xml
-const baseUrl = 'https://medicalbio.org';
+const baseUrl = 'https://www.medicalbio.org';
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${baseUrl}/</loc><priority>1.0</priority></url>
@@ -157,7 +157,7 @@ const indexHtml = `<!DOCTYPE html>
         <tr><th>개업연월일</th><td>2024년 8월 1일</td></tr>
         <tr><th>사업장 소재지</th><td>경기도 화성시 병점구 떡전골로 60, 105동 304호 (병점동)</td></tr>
         <tr><th>업태 / 종목</th><td>정보통신업(컴퓨터 프로그래밍 서비스업) · 전문·과학 및 기술서비스업(경영 컨설팅업·기타 전문 서비스업) · 교육서비스업(교육관련 자문 및 평가업)</td></tr>
-        <tr><th>공식 도메인 (유지)</th><td><a href="https://medicalbio.org">https://medicalbio.org</a> (구 의료바이오 미래전략연구소 자산 승계)</td></tr>
+        <tr><th>공식 홈페이지</th><td><a href="https://www.medicalbio.org">https://www.medicalbio.org</a> (구 의료바이오 미래전략연구소 자산 승계)</td></tr>
         <tr><th>공식 GitHub</th><td><a href="https://github.com/lmh1119y-commits/medisecurelabs">https://github.com/lmh1119y-commits/medisecurelabs</a></td></tr>
         <tr><th>공식 연락처 / 보안 제보</th><td><code>lmh1119y@medicalbio.org</code> · <a href="https://github.com/lmh1119y-commits/medisecurelabs/blob/main/SECURITY.md">SECURITY.md</a></td></tr>
         <tr><th>라이선스</th><td>Apache License 2.0</td></tr>

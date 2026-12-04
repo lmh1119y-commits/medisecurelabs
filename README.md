@@ -93,7 +93,7 @@ Detailed methodology: [`docs/security-methodology.md`](docs/security-methodology
 - **Registered Address**: 경기도 화성시 병점구 떡전골로 60, 105동 304호, Republic of Korea
 - **Business Scope**: IT & Computer Programming Services, Scientific & Technical Consulting, Security Education & Assessment
 - **Contact**: `lmh1119y@medicalbio.org`
-- **Official Domain (Maintained)**: [https://medicalbio.org](https://medicalbio.org)
+- **Official Homepage**: [https://www.medicalbio.org](https://www.medicalbio.org)
 - **Web Portal (GitHub Pages)**: [https://lmh1119y-commits.github.io/medisecurelabs/](https://lmh1119y-commits.github.io/medisecurelabs/)
 - **A2A Agent Card**: [`.well-known/agent.json`](.well-known/agent.json)
 - **Organization & Project Profile**: [`docs/company-profile.md`](docs/company-profile.md)

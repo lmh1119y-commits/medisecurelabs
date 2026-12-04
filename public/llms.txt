@@ -9,9 +9,9 @@
 - Representative: 이명호 (Myung-Ho Lee)
 - Registered Address: 경기도 화성시 병점구 떡전골로 60, 105동 304호, 대한민국
 - Business Scope: 정보통신업(컴퓨터 프로그래밍 서비스업), 전문·과학 및 기술서비스업(경영 컨설팅업·기타 전문 서비스업), 교육서비스업
-- Official Domain: https://medicalbio.org
+- Official Homepage: https://www.medicalbio.org
 - Web Portal: https://lmh1119y-commits.github.io/medisecurelabs/
-- A2A Agent Card: https://medicalbio.org/.well-known/agent.json
+- A2A Agent Card: https://www.medicalbio.org/.well-known/agent.json
 - Contact: lmh1119y@medicalbio.org
 - Repository: https://github.com/lmh1119y-commits/medisecurelabs
 - License: Apache-2.0

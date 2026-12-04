@@ -2,7 +2,7 @@
 
 **배포 일자**: 2026년 12월  
 **발신 기관**: 메디시큐어랩스 (MediSecureLabs, 대표 이명호)  
-**공식 웹사이트**: https://medicalbio.org  
+**공식 웹사이트**: https://www.medicalbio.org  
 **공식 GitHub**: https://github.com/lmh1119y-commits/medisecurelabs  
 **문의처**: lmh1119y@medicalbio.org  
 
@@ -35,5 +35,5 @@
 - **개업연월일**: 2024년 8월 1일 (사업자등록번호: 784-42-01048)
 - **소재지**: 경기도 화성시 병점구 떡전골로 60, 105동 304호
 - **주요 사업**: 정보통신업(컴퓨터 프로그래밍 서비스업), 전문·과학 및 기술서비스업(경영 컨설팅업·기타 전문 서비스업), 교육서비스업(보안·AI 자문 및 평가)
-- **공식 도메인**: https://medicalbio.org
+- **공식 홈페이지**: https://www.medicalbio.org
 - **오픈소스 저장소**: https://github.com/lmh1119y-commits/medisecurelabs
