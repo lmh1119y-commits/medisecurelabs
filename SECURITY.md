@@ -19,7 +19,7 @@ MediSecureLabs focuses strictly on defensive healthcare cybersecurity, non-intru
 If you discover a security vulnerability in this repository (including the MCP server, SSRF filter, or API endpoints):
 
 1. **Do not open a public GitHub issue** for unpatched vulnerabilities.
-2. Report privately via **GitHub Private Vulnerability Reporting** (Security tab -> *Report a vulnerability*) or email **`lmh1119y@medisecurelabs.org`**.
+2. Report privately via **GitHub Private Vulnerability Reporting** (Security tab -> *Report a vulnerability*) or email **`lmh1119y@medicalbio.org`**.
 3. Include a clear description of the issue, reproduction steps (non-destructive), and potential impact.
 
 ### Disclosure Timeline (5-Stage CVD Process)

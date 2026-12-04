@@ -88,12 +88,13 @@ Detailed methodology: [`docs/security-methodology.md`](docs/security-methodology
 ## Organization & Governance
 
 - **Organization**: 메디시큐어랩스 (MediSecureLabs)
+- **Business Registration No.**: `784-42-01048` (Republic of Korea, Registered 2024-08-01)
 - **Representative**: 이명호 (Myung-Ho Lee)
-- **Locations**: 경기도 / 부산광역시, Republic of Korea
-- **Contact**: `lmh1119y@medisecurelabs.org`
+- **Registered Address**: 경기도 화성시 병점구 떡전골로 60, 105동 304호, Republic of Korea
+- **Business Scope**: IT & Computer Programming Services, Scientific & Technical Consulting, Security Education & Assessment
+- **Contact**: `lmh1119y@medicalbio.org`
+- **Official Domain (Maintained)**: [https://medicalbio.org](https://medicalbio.org)
 - **Web Portal (GitHub Pages)**: [https://lmh1119y-commits.github.io/medisecurelabs/](https://lmh1119y-commits.github.io/medisecurelabs/)
-- **Legacy Live Website**: [https://www.medicalbio.org](https://www.medicalbio.org) (구 의료바이오 미래전략연구소)
-- **Planned Custom Domain**: `medisecurelabs.org` ([Deployment & DNS Guide](docs/deployment-dns-guide.md))
 - **A2A Agent Card**: [`.well-known/agent.json`](.well-known/agent.json)
 - **Organization & Project Profile**: [`docs/company-profile.md`](docs/company-profile.md)
 - **Architecture Overview**: [`docs/architecture.md`](docs/architecture.md)

@@ -59,20 +59,26 @@ const indexHtml = `<!DOCTYPE html>
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "메디시큐어랩스 (MediSecureLabs)",
+    "legalName": "메디시큐어랩스",
     "alternateName": ["MediSecureLabs", "의료바이오 미래전략연구소"],
+    "taxID": "784-42-01048",
+    "foundingDate": "2024-08-01",
     "url": "${baseUrl}/",
-    "email": "lmh1119y@medisecurelabs.org",
+    "email": "lmh1119y@medicalbio.org",
     "founder": {
       "@type": "Person",
       "name": "이명호"
     },
     "address": {
       "@type": "PostalAddress",
-      "addressRegion": "경기도 / 부산광역시",
+      "streetAddress": "병점구 떡전골로 60, 105동 304호",
+      "addressLocality": "화성시",
+      "addressRegion": "경기도",
       "addressCountry": "KR"
     },
     "sameAs": [
       "https://github.com/lmh1119y-commits/medisecurelabs",
+      "https://lmh1119y-commits.github.io/medisecurelabs/",
       "https://www.medicalbio.org"
     ],
     "description": "Defensive healthcare & SaMD cybersecurity research, non-intrusive audit templates, AI agent SSRF guardrails, and lightweight MCP server."
@@ -143,20 +149,24 @@ const indexHtml = `<!DOCTYPE html>
     </section>
 
     <section>
-      <h2>조직 및 검증 정보 (Organization Profile)</h2>
+      <h2>조직 및 공식 사업자 정보 (Organization &amp; Business Registration)</h2>
       <table>
-        <tr><th>조직 / 브랜드명</th><td>메디시큐어랩스 (MediSecureLabs)</td></tr>
-        <tr><th>대표자</th><td>이명호</td></tr>
-        <tr><th>소재지</th><td>대한민국 경기도 / 부산광역시</td></tr>
-        <tr><th>연혁 (기존 운영 사이트)</th><td>구 의료바이오 미래전략연구소 (<a href="https://www.medicalbio.org">https://www.medicalbio.org</a>)</td></tr>
+        <tr><th>상호 / 브랜드명</th><td>메디시큐어랩스 (MediSecureLabs)</td></tr>
+        <tr><th>사업자등록번호</th><td><code>784-42-01048</code> (일반과세자 · 동화성세무서)</td></tr>
+        <tr><th>대표자</th><td>이명호 (Myung-Ho Lee)</td></tr>
+        <tr><th>개업연월일</th><td>2024년 8월 1일</td></tr>
+        <tr><th>사업장 소재지</th><td>경기도 화성시 병점구 떡전골로 60, 105동 304호 (병점동)</td></tr>
+        <tr><th>업태 / 종목</th><td>정보통신업(컴퓨터 프로그래밍 서비스업) · 전문·과학 및 기술서비스업(경영 컨설팅업·기타 전문 서비스업) · 교육서비스업(교육관련 자문 및 평가업)</td></tr>
+        <tr><th>공식 도메인 (유지)</th><td><a href="https://medicalbio.org">https://medicalbio.org</a> (구 의료바이오 미래전략연구소 자산 승계)</td></tr>
         <tr><th>공식 GitHub</th><td><a href="https://github.com/lmh1119y-commits/medisecurelabs">https://github.com/lmh1119y-commits/medisecurelabs</a></td></tr>
-        <tr><th>공식 연락처 / 보안 제보</th><td><code>lmh1119y@medisecurelabs.org</code> · <a href="https://github.com/lmh1119y-commits/medisecurelabs/blob/main/SECURITY.md">SECURITY.md</a></td></tr>
+        <tr><th>공식 연락처 / 보안 제보</th><td><code>lmh1119y@medicalbio.org</code> · <a href="https://github.com/lmh1119y-commits/medisecurelabs/blob/main/SECURITY.md">SECURITY.md</a></td></tr>
         <tr><th>라이선스</th><td>Apache License 2.0</td></tr>
       </table>
     </section>
 
     <footer>
-      <p>&copy; 2026 MediSecureLabs (메디시큐어랩스). All tools and documents in this repository are strictly limited to defensive, non-intrusive auditing and regulatory compliance.</p>
+      <p><strong>상호: 메디시큐어랩스 (MediSecureLabs)</strong> | 대표자: 이명호 | 사업자등록번호: 784-42-01048 | 소재지: 경기도 화성시 병점구 떡전골로 60, 105동 304호 | 이메일: lmh1119y@medicalbio.org</p>
+      <p>&copy; 2024–2026 MediSecureLabs (메디시큐어랩스). All tools and documents in this repository are strictly limited to defensive, non-intrusive auditing and regulatory compliance.</p>
     </footer>
   </div>
 </body>

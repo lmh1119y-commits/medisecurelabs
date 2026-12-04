@@ -11,13 +11,15 @@
 
 | 항목 | 내용 |
 |---|---|
-| **조직/브랜드명** | 메디시큐어랩스 (MediSecureLabs) |
-| **대표자** | 이명호 |
-| **소재지** | 대한민국 경기도 / 부산광역시 |
-| **공식 웹 포털 (GitHub Pages)** | [https://lmh1119y-commits.github.io/medisecurelabs/](https://lmh1119y-commits.github.io/medisecurelabs/) |
-| **기존 운영 사이트** | [https://www.medicalbio.org](https://www.medicalbio.org) (구 의료바이오 미래전략연구소) |
-| **커스텀 도메인 (연동 예정)** | `medisecurelabs.org` ([배포 및 DNS 가이드](deployment-dns-guide.md)) |
-| **공식 이메일** | `lmh1119y@medisecurelabs.org` |
+| **조직/상호명** | 메디시큐어랩스 (MediSecureLabs) |
+| **사업자등록번호** | `784-42-01048` (일반과세자 · 동화성세무서) |
+| **대표자** | 이명호 (Myung-Ho Lee) |
+| **개업연월일** | 2024년 8월 1일 |
+| **사업장 소재지** | 경기도 화성시 병점구 떡전골로 60, 105동 304호 (병점동, 병점역 효성해링턴플레이스) |
+| **업태 / 종목** | 전문, 과학 및 기술서비스업(기타 전문 서비스업 · 경영 컨설팅업) / 정보통신업(컴퓨터 프로그래밍 서비스업) / 교육서비스업(교육관련 자문 및 평가업) |
+| **공식 도메인 (유지)** | [https://medicalbio.org](https://medicalbio.org) (구 의료바이오 미래전략연구소 자산 승계 및 통합 운영) |
+| **오픈소스 웹 포털 (GitHub Pages)** | [https://lmh1119y-commits.github.io/medisecurelabs/](https://lmh1119y-commits.github.io/medisecurelabs/) |
+| **공식 이메일** | `lmh1119y@medicalbio.org` |
 | **A2A Agent Card** | [`.well-known/agent.json`](../.well-known/agent.json) |
 | **공식 GitHub** | [https://github.com/lmh1119y-commits/medisecurelabs](https://github.com/lmh1119y-commits/medisecurelabs) |
 | **취약점 제보 정책** | [`SECURITY.md`](../SECURITY.md) (90일 책임 공개 CVD 프로세스) |
