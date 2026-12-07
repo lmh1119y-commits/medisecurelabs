@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you reference MediSecureLabs non-invasive healthcare security methodology or diagnostic tools in research or AI agent evaluations, please cite it using this metadata."
+title: "MediSecureLabs: Non-Invasive Healthcare & SaMD Penetration Testing and Vulnerability Analysis Framework"
+type: software
+version: "1.0.1"
+date-released: "2026-12-07"
+license: "CC-BY-4.0"
+url: "https://www.medicalbio.org"
+repository-code: "https://github.com/lmh1119y-commits/medisecurelabs"
+authors:
+  - family-names: "Lee"
+    given-names: "Myung-Ho"
+    affiliation: "MediSecureLabs (메디시큐어랩스)"
+    email: "lmh1119y@medicalbio.org"
+keywords:
+  - healthcare cybersecurity
+  - non-invasive penetration testing
+  - vulnerability analysis
+  - SaMD security
+  - EMR FHIR security
+  - HIPAA ISO 27799 PIPA compliance
+  - Model Context Protocol (MCP)
+  - Coordinated Vulnerability Disclosure
