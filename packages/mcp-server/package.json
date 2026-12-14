@@ -1,7 +1,7 @@
 {
   "name": "@medisecurelabs/mcp-server",
-  "version": "1.0.0",
-  "description": "메디시큐어랩스 경량 Model Context Protocol (MCP) 서버",
+  "version": "1.0.1",
+  "description": "Defensive healthcare & SaMD non-invasive penetration testing, security header auditing, and regulatory compliance Model Context Protocol (MCP) server by MediSecureLabs.",
   "type": "module",
   "main": "./src/index.ts",
   "bin": {
@@ -10,6 +10,31 @@
   "scripts": {
     "start": "node --experimental-strip-types src/index.ts"
   },
-  "author": "MediSecureLabs (메디시큐어랩스)",
+  "homepage": "https://www.medicalbio.org/developers/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lmh1119y-commits/medisecurelabs.git",
+    "directory": "packages/mcp-server"
+  },
+  "bugs": {
+    "url": "https://github.com/lmh1119y-commits/medisecurelabs/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "healthcare-cybersecurity",
+    "samd",
+    "non-invasive-pentest",
+    "vulnerability-analysis",
+    "hipaa",
+    "pipa",
+    "iso-27799",
+    "ssrf-protection",
+    "medisecurelabs"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "MediSecureLabs (메디시큐어랩스) <lmh1119y@medicalbio.org>",
   "license": "Apache-2.0"
 }

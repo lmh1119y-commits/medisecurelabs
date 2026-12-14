@@ -5,6 +5,13 @@
 [![CI Verification](https://github.com/lmh1119y-commits/medisecurelabs/actions/workflows/ci.yml/badge.svg)](https://github.com/lmh1119y-commits/medisecurelabs/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Security Policy](https://img.shields.io/badge/Security-CVD%20Policy-10B981.svg)](SECURITY.md)
+[![Website](https://img.shields.io/badge/Website-www.medicalbio.org-000000.svg)](https://www.medicalbio.org)
+[![MCP Server](https://img.shields.io/badge/MCP-Ready-6366F1.svg)](https://www.medicalbio.org/developers/mcp)
+
+- **Official Website (5 Languages — KO / EN / AR / TH / VI)**: https://www.medicalbio.org
+- **Live Non-Invasive Header Auditor**: https://www.medicalbio.org/developers/api
+- **AI Agent & Research Corpus**: [`/llms.txt`](https://www.medicalbio.org/llms.txt) · [`/llms.jsonl`](https://www.medicalbio.org/llms.jsonl) · [`/citation.cff`](https://www.medicalbio.org/citation.cff) · [`/feed.xml`](https://www.medicalbio.org/feed.xml)
+- **Enterprise & AI Index Portal**: https://app.medicalbio.org
 
 MediSecureLabs is an open-source defensive security repository focused on healthcare web/API systems, Software as a Medical Device (SaMD), and safe AI agent tool execution. All code, templates, and verification harnesses in this repository are strictly limited to non-intrusive configuration auditing, regulatory mapping, and defensive guardrails.
 
