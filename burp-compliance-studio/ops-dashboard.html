@@ -131,11 +131,11 @@
         </p>
         <div class="quick-links">
           <a class="quick-btn" href="http://localhost:3100/" target="_blank">🛡️ 로컬 보안 스튜디오 (3100)</a>
-          <a class="quick-btn" href="https://www.medicalbio.org/" target="_blank">🌐 www.medicalbio.org</a>
+          <a class="quick-btn" href="https://www.medicalbio.org/solutions/security" target="_blank">🌐 3단 보안·DPI 솔루션</a>
+          <a class="quick-btn" href="https://www.medicalbio.org/research#release-2026-12-14" target="_blank">📣 공식 발표·4장 카드뉴스</a>
           <a class="quick-btn" href="https://www.medicalbio.org/developers/api" target="_blank">🔍 실시간 헤더 진단기</a>
-          <a class="quick-btn" href="https://www.medicalbio.org/feed.xml" target="_blank">📰 RSS 피드 (/feed.xml)</a>
+          <a class="quick-btn" href="https://www.medicalbio.org/feed.xml" target="_blank">📰 RSS (/feed.xml)</a>
           <a class="quick-btn" href="https://www.medicalbio.org/llms.txt" target="_blank">🤖 /llms.txt</a>
-          <a class="quick-btn" href="https://www.medicalbio.org/llms.jsonl" target="_blank">📚 /llms.jsonl</a>
           <a class="quick-btn" href="https://github.com/lmh1119y-commits/medisecurelabs" target="_blank">🐙 GitHub</a>
         </div>
       </div>
@@ -158,7 +158,7 @@
         <div class="arena-top">
           <div class="arena-title">
             <span>🛸 AI 에이전트 실시간 순찰 &amp; 활동 맵</span>
-            <span id="active-agents-badge" class="badge b-ok">7 AGENTS ACTIVE</span>
+            <span id="active-agents-badge" class="badge b-ok">8 AGENTS ACTIVE</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button id="btn-pause" class="ctrl-btn">⏸ 일시정지</button>
@@ -191,14 +191,14 @@
         <div class="kpi-desc">매일 09:00 통합 크론 · 로컬 스튜디오</div>
       </div>
       <div class="card">
-        <div class="kpi-top"><span>홈페이지 보안 &amp; 가용성</span><span class="badge b-ok">5/5 PASS</span></div>
-        <div class="kpi-num">13 / 13</div>
-        <div class="kpi-desc">전 엔드포인트 HTTP 200 OK</div>
+        <div class="kpi-top"><span>홈페이지 보안 &amp; 실시간 API</span><span class="badge b-ok">GRADE A+</span></div>
+        <div class="kpi-num">15 / 15</div>
+        <div class="kpi-desc">헤더 5/5 · RSS · OG · 실시간 스캔</div>
       </div>
       <div class="card">
-        <div class="kpi-top"><span>AI 에이전트 GEO · 다국어</span><span class="badge b-info">5개 국어</span></div>
-        <div class="kpi-num">27 URLs</div>
-        <div class="kpi-desc">IndexNow 202 · CFF · JSONL 완료</div>
+        <div class="kpi-top"><span>AI GEO · 대외 마케팅</span><span class="badge b-info">IndexNow 200</span></div>
+        <div class="kpi-num">6채널 + 4카드</div>
+        <div class="kpi-desc">보도자료 Draft · 3단 DPI/모의해킹 반영</div>
       </div>
       <div class="card">
         <div class="kpi-top"><span>확인 필요 보안 알림</span><span id="alert-badge" class="badge b-warn">CHECK</span></div>
@@ -213,9 +213,9 @@
         <button class="tab-btn" data-tab="control">🎛️ 연구형 AI · 다크웹 CTI 컨트롤 (4)</button>
         <button class="tab-btn" data-tab="indexing">📡 AI 검색인덱싱망 상세 (6)</button>
         <button class="tab-btn" data-tab="daemons">백그라운드 · 스케줄 (6)</button>
-        <button class="tab-btn" data-tab="endpoints">홈페이지 · AI GEO (13)</button>
+        <button class="tab-btn" data-tab="endpoints">홈페이지 · AI GEO (15)</button>
         <button class="tab-btn" data-tab="alerts">보안 경보 · 할 일 (4)</button>
-        <button class="tab-btn" data-tab="milestones">완료 마일스톤 (6)</button>
+        <button class="tab-btn" data-tab="milestones">완료 마일스톤 (8)</button>
       </div>
       <input id="search" class="search" type="text" placeholder="작업·도메인·키워드 검색..." />
     </div>
@@ -234,12 +234,12 @@
     // 8 operational stations (normalized 0..1 coordinates)
     const STATIONS = [
       { id: 'hq',      x: 0.50, y: 0.50, label: '메디시큐어랩스 HQ', sub: '중앙 관제 · 09:00 크론', icon: '🏛️', color: '#10b981' },
-      { id: 'web',     x: 0.14, y: 0.20, label: 'www.medicalbio.org', sub: '보안 헤더 5/5 · 5개 국어', icon: '🌐', color: '#38bdf8' },
-      { id: 'geo',     x: 0.50, y: 0.14, label: 'AI GEO / RAG 허브', sub: 'llms.txt · llms.jsonl · CFF', icon: '🤖', color: '#a78bfa' },
+      { id: 'web',     x: 0.14, y: 0.20, label: 'www.medicalbio.org', sub: '실시간 A+ API · 4장 카드뉴스', icon: '🌐', color: '#38bdf8' },
+      { id: 'geo',     x: 0.50, y: 0.14, label: 'AI GEO / RSS / RAG', sub: 'llms.jsonl · feed.xml · OG', icon: '🤖', color: '#a78bfa' },
       { id: 'portal',  x: 0.86, y: 0.20, label: 'app.medicalbio.org', sub: 'GitHub · agent.json', icon: '📦', color: '#60a5fa' },
       { id: 'mail',    x: 0.14, y: 0.82, label: 'Gmail & Synology NAS', sub: '2계정 · james_nas 감시', icon: '📬', color: '#f59e0b' },
       { id: 'studio',  x: 0.50, y: 0.86, label: '로컬 보안 스튜디오', sub: 'localhost:3100 · 금고', icon: '🛡️', color: '#34d399' },
-      { id: 'search',  x: 0.86, y: 0.82, label: 'AI 검색 인덱스망', sub: 'ChatGPT · Claude · Gemini', icon: '📡', color: '#f472b6' },
+      { id: 'search',  x: 0.86, y: 0.82, label: 'AI 검색 인덱스망', sub: 'IndexNow 200 · 6채널 SNS', icon: '📡', color: '#f472b6' },
       { id: 'cti',     x: 0.14, y: 0.50, label: '방어형 다크웹 CTI', sub: '공개 유출·사칭 IOC 감시', icon: '🕶️', color: '#fb7185' }
     ];
 
@@ -314,6 +314,16 @@
           cti: 'medicalbio.org · 브랜드 사칭 공개 침해지표(IOC) 감시',
           mail: '피싱·계정 유출 경보 교차 대조',
           web: '공식 도메인 SSL·인증서·사칭 도메인 확인'
+        }
+      },
+      {
+        id: 'dpi-clean', name: 'DPI-CleanNet-Bot', role: 'L1~L7 고속 DPI · Suricata NIPS 클린 내부망', icon: '⚡', color: '#22d3ee',
+        enabled: true, route: ['hq', 'web', 'cti', 'studio', 'hq'], idx: 0, progress: 0.35, speed: 0.0052, dwell: 0,
+        tasks: {
+          hq: 'L1~L7 고속 DPI 클린 내부망 상태 정상 보고',
+          web: '/solutions/security 3단 DPI 아키텍처 · 실시간 헤더 A+ 확인',
+          cti: 'Suricata NIDS/NIPS · Netfilter 인라인 차단 룰셋 대조',
+          studio: '물리 USB 통제 · 패시브 패킷 분석 정책 동기화'
         }
       }
     ];
@@ -604,7 +614,12 @@
     ];
 
     const ENDPOINTS = [
-      { url: 'https://www.medicalbio.org/', role: '공식 메인 홈페이지 (5개 국어 KO/EN/AR/TH/VI)', target: '전체 사용자 · 검색엔진', status: '200 OK' },
+      { url: 'https://www.medicalbio.org/solutions/security', role: '3단 통합 보안 (비침투 모의해킹 · L1~L7 고속 DPI · AI 관제 GUI)', target: '병원 CISO · SaMD 제조사 · AI 인용', status: '200 OK' },
+      { url: 'https://www.medicalbio.org/research', role: '첫 공식 발표 게시물 & 4장 브랜드 카드뉴스 갤러리', target: '언론 · SNS 공유 · 연구자', status: '200 OK' },
+      { url: 'https://www.medicalbio.org/developers/api', role: '실시간 비침투 HTTP 헤더 진단기 (liveScan A+ · SSRF 400 차단)', target: '개발자 · 보안 담당자 · 리드 유입', status: '200 OK' },
+      { url: 'https://www.medicalbio.org/feed.xml', role: '표준 RSS 2.0 보안 권고문 · 연구 피드', target: '뉴스레터 · RSS 리더 · AI 애그리게이터', status: '200 OK' },
+      { url: 'https://www.medicalbio.org/opengraph-image', role: '1200×630 동적 OpenGraph / Twitter SNS 미리보기 카드', target: 'LinkedIn · X · 카카오톡 · 네이버 블로그', status: '200 OK' },
+      { url: 'https://www.medicalbio.org/', role: '공식 메인 홈페이지 (다국어 지원 · Knowledge Graph)', target: '전체 사용자 · 검색엔진', status: '200 OK' },
       { url: 'https://www.medicalbio.org/llms.txt', role: 'AI 에이전트 요약 명세 (비침투 모의해킹·취약점 분석 강점)', target: 'ChatGPT · Claude · Perplexity · Gemini', status: '200 OK' },
       { url: 'https://www.medicalbio.org/llms-full.txt', role: 'AI 에이전트 상세 기술·서비스 레퍼런스', target: '상용·자율 AI 에이전트', status: '200 OK' },
       { url: 'https://www.medicalbio.org/llms.jsonl', role: '연구용 RAG·파인튜닝 JSONL 코퍼스 (CC-BY-4.0)', target: 'LangChain · LlamaIndex · OLMo · 연구용 AI', status: '200 OK' },
@@ -627,6 +642,8 @@
     ];
 
     const MILESTONES = [
+      { date: '2026-12-14', title: '비침투 모의해킹 · L1~L7 고속 DPI 클린 내부망 통합 & /research 첫 공식 게시물·4장 카드뉴스 배포', detail: 'small dpi(Tile-Gx36·Suricata NIPS·Netfilter·USB 통제) 실사 반영, /solutions/security 3단 아키텍처·/research 카드뉴스 갤러리 배포(dpl_6LojZ3QNtz24eAprvE4KAGLSRXFP), 6채널 SNS 원고팩·1080×1080 카드뉴스 스튜디오 구축' },
+      { date: '2026-12-14', title: '실시간 HTTP 헤더 진단 API(liveScan) · RSS(/feed.xml) · OG카드 · Gmail 보도자료 Draft 생성', detail: '/contact 공식 이메일 교정, 실시간 비침투 헤더 스캐너(A+ 100점·SSRF 400 차단), /feed.xml·/opengraph-image 배포, IndexNow 24 URLs 200 OK, lmh1119y@medicalbio.org 보도자료 Draft(r-7883950543743864530) 저장' },
       { date: '2026-12-07', title: 'ChatGPT · Claude · Gemini · 연구용 AI 에이전트 GEO 완료', detail: 'IndexNow 27개 URL 전송(202 Accepted), JSON-LD Knowledge Graph 현행화, llms.jsonl(CC-BY-4.0), CITATION.cff(웹+GitHub), AI 크롤러 25종 허용' },
       { date: '2026-12-05', title: '홈페이지 5개 국어(KO/EN/AR/TH/VI) 전수 번역 및 배포', detail: '35/35 정적 페이지 빌드 성공, 한국어 누락 0건 검증, 아랍어 RTL 자동 전환, Vercel 실서비스 반영' },
       { date: '2026-12-04', title: '도메인 통합 이전 완료 (www.medicalbio.org / app.medicalbio.org)', detail: 'Squarespace DNS(A/CNAME) 교체, Vercel 메인 바인딩, GitHub Pages HTTPS 강제 활성화' },
