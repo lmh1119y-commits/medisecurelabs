@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSecureLabs SNS 브랜드 카드뉴스 4종 (1080×1080 PNG 저장)</title>
+  <style>
+    body { margin: 0; background: #070d19; color: #f8fafc; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 28px 20px 60px; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #1e293b; padding-bottom: 18px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 22px; font-weight: 800; }
+    .sub { color: #94a3b8; font-size: 13px; margin: 4px 0 0; }
+    .btn { background: #10b981; color: #022c22; border: none; border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .btn:hover { background: #34d399; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .slide-box { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    canvas { width: 100%; height: auto; border-radius: 10px; border: 1px solid #334155; display: block; }
+    .meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; }
+    .dl-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .dl-btn:hover { border-color: #10b981; color: #10b981; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>📣 메디시큐어랩스 SNS 브랜드 카드뉴스 4종 (1080×1080)</h1>
+        <p class="sub">LinkedIn · 인스타그램 · 네이버 블로그 · X/Threads 즉시 업로드용 고해상도 PNG 자동 생성기</p>
+      </div>
+      <button class="btn" onclick="downloadAll()">⬇️ 4장 전체 PNG 저장</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        filename: 'medisecurelabs-card-01-cover.png',
+        badge: 'MEDISECURELABS · 01 / 04',
+        accent: '#10b981',
+        title: ['병원·의료기기 보안,', '서비스 중단 없이', '3단계로 완성하다'],
+        bullets: [
+          '① 100% 비침투 모의해킹 & 정밀 취약점 분석',
+          '② L1~L7 연계 고속 DPI 클린 내부망 경계 방어',
+          '③ 자율형 AI 에이전트 실시간 활동 관제 GUI'
+        ],
+        footer: 'www.medicalbio.org · Defensive Healthcare Cybersecurity'
+      },
+      {
+        filename: 'medisecurelabs-card-02-pentest.png',
+        badge: 'TIER 01 · NON-INVASIVE PENTEST · 02 / 04',
+        accent: '#38bdf8',
+        title: ['100% 비침투 모의해킹', '& 정밀 취약점 분석'],
+        bullets: [
+          '임상·의료기기 가용성 100% 보장 (Zero Downtime)',
+          'EMR/FHIR API · 웹/앱 · SaMD SBOM CVE 전수 분석',
+          '의료법 · PIPA · 식약처/FDA · HIPAA · ISO 27799 매핑',
+          '90일 책임 공개(CVD) · 공격 코드 비공개 원칙'
+        ],
+        footer: 'www.medicalbio.org/solutions/security'
+      },
+      {
+        filename: 'medisecurelabs-card-03-dpi.png',
+        badge: 'TIER 02 · CLEAN INTERNAL NETWORK · 03 / 04',
+        accent: '#a78bfa',
+        title: ['L1~L7 연계 고속 DPI', '클린 내부망 방어'],
+        bullets: [
+          '자체 Big/Small DPI(최대 80Gbps급·1.45µs) R&D 역량',
+          'Suricata NIDS/NIPS/NSM + Linux Netfilter 인라인 차단',
+          'HTTP · TLS · SMB · DNS · SSH 심층 분석 + 물리 USB 통제',
+          '악성코드·해킹 트래픽 유입 전 실시간 탐지·차단·격리'
+        ],
+        footer: 'Clean Internal Network Architecture · MediSecureLabs'
+      },
+      {
+        filename: 'medisecurelabs-card-04-aiops-cta.png',
+        badge: 'TIER 03 · AUTONOMOUS AI OPS · 04 / 04',
+        accent: '#f59e0b',
+        title: ['자율형 AI 관제 GUI', '& 10초 무료 보안 진단'],
+        bullets: [
+          '보안 헤더 · SSRF 방화벽 · 공개 유출 CTI 상시 감시',
+          '보안 전문가 최종 승인 기반 Human-in-the-Loop 운영',
+          '지금 자사 도메인 5대 보안 헤더 등급 무료 측정 가능',
+          '문의: lmh1119y@medicalbio.org (5개 국어 지원)'
+        ],
+        footer: '무료 진단 시작 → www.medicalbio.org/developers/api'
+      }
+    ];
+
+    function drawSlide(canvas, s) {
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1080;
+      canvas.width = W; canvas.height = H;
+
+      // Background
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#050914');
+      grad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle tactical grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      // Accent top bar & outer border
+      ctx.fillStyle = s.accent;
+      ctx.fillRect(0, 0, W, 14);
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+
+      // Badge
+      ctx.fillStyle = s.accent;
+      ctx.font = '700 26px ui-monospace, monospace';
+      ctx.fillText(s.badge, 84, 126);
+
+      // Title lines
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 72px Pretendard, sans-serif';
+      let y = 240;
+      s.title.forEach(line => {
+        ctx.fillText(line, 84, y);
+        y += 94;
+      });
+
+      // Divider
+      ctx.fillStyle = s.accent;
+      ctx.fillRect(84, y - 20, 120, 6);
+
+      // Bullets
+      y += 58;
+      s.bullets.forEach(b => {
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.fillRect(84, y - 46, W - 168, 76);
+        ctx.fillStyle = s.accent;
+        ctx.fillRect(84, y - 46, 8, 76);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 30px Pretendard, sans-serif';
+        ctx.fillText(b, 114, y + 2);
+        y += 102;
+      });
+
+      // Footer
+      ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(84, H - 125); ctx.lineTo(W - 84, H - 125); ctx.stroke();
+      ctx.fillStyle = s.accent;
+      ctx.font = '700 28px ui-monospace, monospace';
+      ctx.fillText(s.footer, 84, H - 74);
+    }
+
+    const canvases = [];
+    const grid = document.getElementById('grid');
+    SLIDES.forEach((s, idx) => {
+      const box = document.createElement('div');
+      box.className = 'slide-box';
+      const cv = document.createElement('canvas');
+      drawSlide(cv, s);
+      canvases.push({ cv, filename: s.filename });
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.innerHTML = `<span>슬라이드 0${idx + 1} (1080×1080)</span>`;
+      const btn = document.createElement('button');
+      btn.className = 'dl-btn';
+      btn.textContent = 'PNG 저장';
+      btn.onclick = () => saveCanvas(cv, s.filename);
+      meta.appendChild(btn);
+      box.appendChild(cv);
+      box.appendChild(meta);
+      grid.appendChild(box);
+    });
+
+    function saveCanvas(cv, filename) {
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    }
+
+    function downloadAll() {
+      canvases.forEach((item, i) => setTimeout(() => saveCanvas(item.cv, item.filename), i * 350));
+    }
+  </script>
+</body>
+</html>
